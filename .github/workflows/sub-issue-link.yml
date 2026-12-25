@@ -8,6 +8,9 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.issue.number }}
   cancel-in-progress: false
 
+# サプライチェーン攻撃対策: ワークフロー既定の GITHUB_TOKEN 権限を空に制限（各ジョブで必要最小限を明示）
+permissions: {}
+
 jobs:
   link-sub-issue:
     name: Link Sub-issue to Parent
